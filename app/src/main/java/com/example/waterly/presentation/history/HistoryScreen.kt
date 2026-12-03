@@ -1,0 +1,201 @@
+
+package com.example.waterly.presentation.history
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.waterly.presentation.components.WaterBackground
+import com.example.waterly.ui.theme.*
+import org.koin.androidx.compose.koinViewModel
+
+@Composable
+fun HistoryScreen(
+    historyViewModel: HistoryViewModel = koinViewModel()
+) {
+    val uiState by historyViewModel.uiState.collectAsState()
+
+    var selectedHistory by remember {
+        mutableStateOf<DailyWaterHistory?>(null)
+    }
+
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        WaterBackground()
+
+        // Confirmation Dialog
+        selectedHistory?.let { history ->
+            AlertDialog(
+                onDismissRequest = {
+                    selectedHistory = null
+                },
+                title = {
+                    Text("Delete History?")
+                },
+                text = {
+                    Text(
+                        "Are you sure you want to delete all water records for ${history.date}?"
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            historyViewModel.onIntent(
+                                HistoryIntent.DeleteDay(
+                                    startOfDay = history.startOfDay,
+                                    startOfNextDay = history.startOfNextDay
+                                )
+                            )
+                            selectedHistory = null
+                        }
+                    ) {
+                        Text("Delete")
+                    }
+                },
+                dismissButton = {
+                    TextButton(
+                        onClick = {
+                            selectedHistory = null
+                        }
+                    ) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
+
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                horizontal = 20.dp,
+                vertical = 24.dp
+            ),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            item {
+                Column {
+                    Text(
+                        text = "Water History 💧",
+                        fontSize = 28.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextPrimary
+                    )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = "Your daily hydration records.",
+                        fontSize = 15.sp,
+                        color = TextSecondary
+                    )
+                }
+            }
+
+            if (uiState.dailyHistory.isEmpty()) {
+                item {
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 70.dp),
+                        shape = RoundedCornerShape(24.dp),
+                        color = White.copy(alpha = 0.88f),
+                        shadowElevation = 4.dp
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(28.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = "No water history yet 💧",
+                                fontSize = 18.sp,
+                                color = DarkBlue
+                            )
+
+                            Spacer(modifier = Modifier.height(8.dp))
+
+                            Text(
+                                text = "Your previous daily intake will appear here.",
+                                fontSize = 14.sp,
+                                color = TextSecondary
+                            )
+                        }
+                    }
+                }
+            } else {
+                items(
+                    items = uiState.dailyHistory,
+                    key = { history -> history.date }
+                ) { history ->
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(24.dp),
+                        color = White.copy(alpha = 0.88f),
+                        shadowElevation = 4.dp
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(20.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(
+                                    text = history.date,
+                                    fontSize = 17.sp,
+                                    color = DarkBlue
+                                )
+
+                                Spacer(modifier = Modifier.height(5.dp))
+
+                                Text(
+                                    text = "Total water intake",
+                                    fontSize = 13.sp,
+                                    color = TextSecondary
+                                )
+                            }
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "${history.totalIntake} ml",
+                                    fontSize = 18.sp,
+                                    color = PrimaryBlue
+                                )
+
+                                IconButton(
+                                    onClick = {
+                                        selectedHistory = history
+                                    }
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Delete,
+                                        contentDescription = "Delete daily history",
+                                        tint = DarkBlue
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            item {
+                Spacer(modifier = Modifier.height(20.dp))
+            }
+        }
+    }
+}

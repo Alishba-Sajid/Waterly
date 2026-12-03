@@ -2,10 +2,20 @@ package com.example.waterly.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// Light theme colors
+val BackgroundBlue = Color(0xFFF5FAFF)
+val LightBlue = Color(0xFFDCEEFF)
+val PrimaryBlue = Color(0xFF4A9BE8)
+val DarkBlue = Color(0xFF2466AD)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// Common colors
+val White = Color(0xFFFFFFFF)
+val TextPrimary = Color(0xFF1D2939)
+val TextSecondary = Color(0xFF68788A)
+val BorderBlue = Color(0xFFE3EDF7)
+
+// Dark theme colors
+val DarkBackground = Color(0xFF101D2B)
+val DarkSurface = Color(0xFF192A3B)
+val DarkPrimary = Color(0xFF80BFFF)
+val DarkText = Color(0xFFEAF4FF)
