@@ -1,7 +1,9 @@
 package com.example.waterly.presentation.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -10,16 +12,26 @@ import androidx.compose.ui.graphics.Path
 
 @Composable
 fun WaterBackground(modifier: Modifier = Modifier) {
+
+    val backgroundColor = MaterialTheme.colorScheme.background
+    val isDarkTheme = MaterialTheme.colorScheme.background == Color(0xFF101D2B)
+
+    val waveColors = if (isDarkTheme) {
+        listOf(
+            Color(0xFF193B59),
+            Color(0xFF245B85)
+        )
+    } else {
+        listOf(
+            Color(0xFFB9E1FF),
+            Color(0xFF8CCFFF)
+        )
+    }
+
     Canvas(modifier = modifier.fillMaxSize()) {
 
         drawRect(
-            brush = Brush.verticalGradient(
-                colors = listOf(
-                    Color(0xFFF8FCFF),
-                    Color(0xFFEAF6FF),
-                    Color(0xFFDCEFFF)
-                )
-            )
+            color = backgroundColor
         )
 
         val wave1 = Path().apply {
@@ -35,12 +47,9 @@ fun WaterBackground(modifier: Modifier = Modifier) {
         }
 
         drawPath(
-            wave1,
+            path = wave1,
             brush = Brush.verticalGradient(
-                colors = listOf(
-                    Color(0xFFB9E1FF).copy(alpha = 0.65f),
-                    Color(0xFF8CCFFF).copy(alpha = 0.8f)
-                )
+                colors = waveColors
             )
         )
 
@@ -57,8 +66,12 @@ fun WaterBackground(modifier: Modifier = Modifier) {
         }
 
         drawPath(
-            wave2,
-            color = Color(0xFF73BFFF).copy(alpha = 0.35f)
+            path = wave2,
+            color = if (isDarkTheme) {
+                Color(0xFF3678A8).copy(alpha = 0.45f)
+            } else {
+                Color(0xFF73BFFF).copy(alpha = 0.35f)
+            }
         )
     }
 }

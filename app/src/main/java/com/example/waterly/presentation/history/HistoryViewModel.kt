@@ -11,6 +11,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import com.example.waterly.domain.model.WaterEntry
 
 class HistoryViewModel(
     private val waterRepository: WaterRepository

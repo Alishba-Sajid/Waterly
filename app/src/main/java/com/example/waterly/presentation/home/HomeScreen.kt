@@ -14,22 +14,25 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.waterly.core.common.formatWaterAmount
+import com.example.waterly.core.datastore.MeasurementUnit
 import com.example.waterly.presentation.components.WaterProgress
 import com.example.waterly.presentation.components.WaterEntryItem
 import com.example.waterly.presentation.components.WaterBackground
-import com.example.waterly.ui.theme.*
+import com.example.waterly.presentation.settings.WaterGoalViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun HomeScreen(
-    homeViewModel: HomeViewModel = koinViewModel()
+    homeViewModel: HomeViewModel = koinViewModel(),
+    waterGoalViewModel: WaterGoalViewModel = koinViewModel()
 ) {
     val uiState by homeViewModel.uiState.collectAsState()
+    val selectedUnit by waterGoalViewModel.measurementUnit.collectAsState()
 
     Box(
         modifier = Modifier.fillMaxSize()
     ) {
-
         WaterBackground()
 
         LazyColumn(
@@ -47,13 +50,13 @@ fun HomeScreen(
                         text = "Welcome! ☀️",
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold,
-                        color = TextPrimary
+                        color = MaterialTheme.colorScheme.onBackground
                     )
 
                     Text(
                         text = "Stay hydrated, stay healthy.",
                         fontSize = 15.sp,
-                        color = TextSecondary
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -63,7 +66,7 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = White.copy(alpha = 0.88f)
+                        containerColor = MaterialTheme.colorScheme.surface
                     ),
                     elevation = CardDefaults.cardElevation(
                         defaultElevation = 5.dp
@@ -76,16 +79,16 @@ fun HomeScreen(
                             text = "Daily Water Goal 💧",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Medium,
-                            color = DarkBlue
+                            color = MaterialTheme.colorScheme.onSurface
                         )
 
                         Spacer(modifier = Modifier.height(6.dp))
 
                         Text(
-                            text = "${uiState.dailyGoal} ml",
+                            text = uiState.dailyGoal.formatWaterAmount(selectedUnit),
                             fontSize = 30.sp,
                             fontWeight = FontWeight.Bold,
-                            color = PrimaryBlue
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -95,6 +98,7 @@ fun HomeScreen(
                 WaterProgress(
                     consumedWater = uiState.consumedWater,
                     dailyGoal = uiState.dailyGoal,
+                    unit = selectedUnit,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(300.dp)
@@ -105,33 +109,32 @@ fun HomeScreen(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(30.dp),
-                    color = White.copy(alpha = 0.88f),
+                    color = MaterialTheme.colorScheme.surface,
                     shadowElevation = 4.dp
                 ) {
                     Text(
                         text = if (uiState.isGoalCompleted) {
                             "Daily goal completed! 🎉"
                         } else {
-                            "${uiState.remainingWater} ml remaining"
+                            "${uiState.remainingWater.formatWaterAmount(selectedUnit)} remaining"
                         },
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = DarkBlue,
+                        color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center
                     )
                 }
             }
 
-            // Add Water Section
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = White.copy(alpha = 0.90f)
+                        containerColor = MaterialTheme.colorScheme.surface
                     ),
                     elevation = CardDefaults.cardElevation(
                         defaultElevation = 5.dp
@@ -144,12 +147,12 @@ fun HomeScreen(
                             text = "Add Water 💧",
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
-                            color = DarkBlue
+                            color = MaterialTheme.colorScheme.onSurface
                         )
 
                         Spacer(modifier = Modifier.height(16.dp))
 
-                   Row(
+                        Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
@@ -169,12 +172,12 @@ fun HomeScreen(
                                         horizontal = 2.dp
                                     ),
                                     colors = ButtonDefaults.buttonColors(
-                                        containerColor = PrimaryBlue,
-                                        contentColor = White
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary
                                     )
                                 ) {
                                     Text(
-                                        text = "$amount ml",
+                                        text = amount.formatWaterAmount(selectedUnit),
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Bold,
                                         maxLines = 1
@@ -193,7 +196,7 @@ fun HomeScreen(
                     text = "Today's Intake",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
-                    color = DarkBlue
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
 
@@ -204,7 +207,8 @@ fun HomeScreen(
 
                 WaterEntryItem(
                     amount = entry.amount,
-                    timestamp = entry.timestamp
+                    timestamp = entry.timestamp,
+                    unit = selectedUnit
                 )
             }
 

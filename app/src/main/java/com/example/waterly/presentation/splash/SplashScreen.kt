@@ -1,3 +1,4 @@
+
 package com.example.waterly.presentation.splash
 
 import androidx.compose.animation.core.animateFloatAsState
@@ -26,14 +27,12 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.waterly.ui.theme.BackgroundBlue
-import com.example.waterly.ui.theme.PrimaryBlue
-import com.example.waterly.ui.theme.TextSecondary
 import kotlinx.coroutines.delay
-import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun SplashScreen() {
+
+    val colorScheme = MaterialTheme.colorScheme
 
     var startAnimation by remember {
         mutableStateOf(false)
@@ -52,14 +51,14 @@ fun SplashScreen() {
     )
 
     LaunchedEffect(Unit) {
-        delay(200.milliseconds)
+        delay(200)
         startAnimation = true
     }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(BackgroundBlue),
+            .background(colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -67,7 +66,7 @@ fun SplashScreen() {
         Icon(
             imageVector = Icons.Default.WaterDrop,
             contentDescription = "Waterly Logo",
-            tint = PrimaryBlue,
+            tint = colorScheme.primary,
             modifier = Modifier
                 .size(100.dp)
                 .scale(scale)
@@ -79,7 +78,7 @@ fun SplashScreen() {
         Text(
             text = "Waterly",
             fontSize = 36.sp,
-            color = PrimaryBlue,
+            color = colorScheme.primary,
             style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.alpha(alpha)
         )
@@ -89,7 +88,7 @@ fun SplashScreen() {
         Text(
             text = "Stay Hydrated, Stay Healthy.",
             fontSize = 14.sp,
-            color = TextSecondary,
+            color = colorScheme.onSurfaceVariant,
             modifier = Modifier.alpha(alpha)
         )
     }

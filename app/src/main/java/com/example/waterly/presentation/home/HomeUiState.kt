@@ -1,4 +1,3 @@
-
 package com.example.waterly.presentation.home
 
 import com.example.waterly.domain.model.WaterEntry

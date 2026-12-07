@@ -1,4 +1,3 @@
-
 package com.example.waterly.presentation.history
 
 import androidx.compose.foundation.layout.*
@@ -14,15 +13,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.waterly.core.common.formatWaterAmount
 import com.example.waterly.presentation.components.WaterBackground
-import com.example.waterly.ui.theme.*
+import com.example.waterly.presentation.settings.WaterGoalViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun HistoryScreen(
-    historyViewModel: HistoryViewModel = koinViewModel()
+    historyViewModel: HistoryViewModel = koinViewModel(),
+    waterGoalViewModel: WaterGoalViewModel = koinViewModel()
 ) {
     val uiState by historyViewModel.uiState.collectAsState()
+    val selectedUnit by waterGoalViewModel.measurementUnit.collectAsState()
+
+    val colorScheme = MaterialTheme.colorScheme
 
     var selectedHistory by remember {
         mutableStateOf<DailyWaterHistory?>(null)
@@ -33,7 +37,6 @@ fun HistoryScreen(
     ) {
         WaterBackground()
 
-        // Confirmation Dialog
         selectedHistory?.let { history ->
             AlertDialog(
                 onDismissRequest = {
@@ -88,7 +91,7 @@ fun HistoryScreen(
                         text = "Water History 💧",
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold,
-                        color = TextPrimary
+                        color = colorScheme.onBackground
                     )
 
                     Spacer(modifier = Modifier.height(4.dp))
@@ -96,7 +99,7 @@ fun HistoryScreen(
                     Text(
                         text = "Your daily hydration records.",
                         fontSize = 15.sp,
-                        color = TextSecondary
+                        color = colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -108,7 +111,7 @@ fun HistoryScreen(
                             .fillMaxWidth()
                             .padding(top = 70.dp),
                         shape = RoundedCornerShape(24.dp),
-                        color = White.copy(alpha = 0.88f),
+                        color = colorScheme.surface,
                         shadowElevation = 4.dp
                     ) {
                         Column(
@@ -118,7 +121,7 @@ fun HistoryScreen(
                             Text(
                                 text = "No water history yet 💧",
                                 fontSize = 18.sp,
-                                color = DarkBlue
+                                color = colorScheme.onSurface
                             )
 
                             Spacer(modifier = Modifier.height(8.dp))
@@ -126,7 +129,7 @@ fun HistoryScreen(
                             Text(
                                 text = "Your previous daily intake will appear here.",
                                 fontSize = 14.sp,
-                                color = TextSecondary
+                                color = colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -139,7 +142,7 @@ fun HistoryScreen(
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(24.dp),
-                        color = White.copy(alpha = 0.88f),
+                        color = colorScheme.surface,
                         shadowElevation = 4.dp
                     ) {
                         Row(
@@ -155,7 +158,7 @@ fun HistoryScreen(
                                 Text(
                                     text = history.date,
                                     fontSize = 17.sp,
-                                    color = DarkBlue
+                                    color = colorScheme.onSurface
                                 )
 
                                 Spacer(modifier = Modifier.height(5.dp))
@@ -163,7 +166,7 @@ fun HistoryScreen(
                                 Text(
                                     text = "Total water intake",
                                     fontSize = 13.sp,
-                                    color = TextSecondary
+                                    color = colorScheme.onSurfaceVariant
                                 )
                             }
 
@@ -171,9 +174,12 @@ fun HistoryScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "${history.totalIntake} ml",
+                                    text = history.totalIntake.formatWaterAmount(
+                                        selectedUnit
+                                    ),
                                     fontSize = 18.sp,
-                                    color = PrimaryBlue
+                                    color = colorScheme.primary,
+                                    fontWeight = FontWeight.SemiBold
                                 )
 
                                 IconButton(
@@ -184,7 +190,7 @@ fun HistoryScreen(
                                     Icon(
                                         imageVector = Icons.Default.Delete,
                                         contentDescription = "Delete daily history",
-                                        tint = DarkBlue
+                                        tint = colorScheme.onSurface
                                     )
                                 }
                             }

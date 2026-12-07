@@ -1,3 +1,4 @@
+
 package com.example.waterly.presentation.onboarding
 
 import androidx.compose.foundation.background
@@ -23,21 +24,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.waterly.ui.theme.BackgroundBlue
-import com.example.waterly.ui.theme.DarkBlue
-import com.example.waterly.ui.theme.LightBlue
-import com.example.waterly.ui.theme.PrimaryBlue
-import com.example.waterly.ui.theme.TextSecondary
-import com.example.waterly.ui.theme.White
 
 @Composable
 fun WelcomeScreen(
     onGetStarted: () -> Unit
 ) {
+    val colorScheme = MaterialTheme.colorScheme
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(BackgroundBlue)
+            .background(colorScheme.background)
             .padding(horizontal = 28.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -46,11 +43,11 @@ fun WelcomeScreen(
         Icon(
             imageVector = Icons.Default.WaterDrop,
             contentDescription = "Water Drop Illustration",
-            tint = PrimaryBlue,
+            tint = colorScheme.primary,
             modifier = Modifier
                 .size(150.dp)
                 .background(
-                    color = LightBlue,
+                    color = colorScheme.tertiary,
                     shape = RoundedCornerShape(40.dp)
                 )
                 .padding(30.dp)
@@ -62,7 +59,7 @@ fun WelcomeScreen(
             text = "Every Drop Counts!",
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
-            color = DarkBlue,
+            color = colorScheme.onBackground,
             textAlign = TextAlign.Center
         )
 
@@ -71,7 +68,7 @@ fun WelcomeScreen(
         Text(
             text = "Stay on top of your hydration, track your daily water intake, and build healthier habits with Waterly.",
             fontSize = 16.sp,
-            color = TextSecondary,
+            color = colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             lineHeight = 25.sp
         )
@@ -84,8 +81,8 @@ fun WelcomeScreen(
                 .height(56.dp),
             shape = RoundedCornerShape(18.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = PrimaryBlue,
-                contentColor = White
+                containerColor = colorScheme.primary,
+                contentColor = colorScheme.onPrimary
             )
         ) {
             Text(
