@@ -1,4 +1,3 @@
-
 package com.example.waterly.presentation.splash
 
 import androidx.compose.animation.core.animateFloatAsState
@@ -28,6 +27,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun SplashScreen() {
@@ -51,7 +51,7 @@ fun SplashScreen() {
     )
 
     LaunchedEffect(Unit) {
-        delay(200)
+        delay(200.milliseconds)
         startAnimation = true
     }
 

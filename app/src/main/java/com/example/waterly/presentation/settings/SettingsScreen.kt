@@ -44,7 +44,7 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(20.dp)
-        ) {
+        )   {
 
             Text(
                 text = "Settings ⚙️",

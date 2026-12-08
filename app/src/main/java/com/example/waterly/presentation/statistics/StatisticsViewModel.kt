@@ -62,8 +62,7 @@ class StatisticsViewModel(
 
                     val totalIntake = weeklyEntries
                         .filter { entry ->
-                            entry.timestamp >= startOfDay &&
-                                    entry.timestamp < startOfNextDay
+                            entry.timestamp in startOfDay..<startOfNextDay
                         }
                         .sumOf { it.amount }
 

@@ -1,4 +1,3 @@
-
 package com.example.waterly.presentation.onboarding
 
 import androidx.compose.foundation.background
