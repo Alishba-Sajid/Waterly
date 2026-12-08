@@ -1,7 +1,16 @@
 package com.example.waterly.presentation.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -13,13 +22,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.waterly.core.common.formatWaterAmount
-import com.example.waterly.core.datastore.MeasurementUnit
+import com.example.waterly.domain.model.MeasurementUnit
 import java.text.DateFormat
 import java.util.Date
 
@@ -31,10 +40,12 @@ fun WaterEntryItem(
     onDelete: (() -> Unit)? = null
 ) {
     val colorScheme = MaterialTheme.colorScheme
+    val typography = MaterialTheme.typography
 
-    val formattedTime = DateFormat
-        .getTimeInstance(DateFormat.SHORT)
-        .format(Date(timestamp))
+    val formattedTime = remember(timestamp) {
+        DateFormat.getTimeInstance(DateFormat.SHORT)
+            .format(Date(timestamp))
+    }
 
     Surface(
         modifier = Modifier
@@ -51,9 +62,11 @@ fun WaterEntryItem(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
+
+            // Water entry information
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
                     modifier = Modifier
@@ -66,7 +79,7 @@ fun WaterEntryItem(
                 ) {
                     Icon(
                         imageVector = Icons.Default.WaterDrop,
-                        contentDescription = "Water Intake",
+                        contentDescription = null,
                         tint = colorScheme.primary,
                         modifier = Modifier.size(28.dp)
                     )
@@ -78,8 +91,7 @@ fun WaterEntryItem(
                     Text(
                         text = "Water Intake",
                         color = colorScheme.onSurface,
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.SemiBold
+                        style = typography.titleLarge
                     )
 
                     Spacer(modifier = Modifier.height(4.dp))
@@ -87,11 +99,12 @@ fun WaterEntryItem(
                     Text(
                         text = formattedTime,
                         color = colorScheme.onSurfaceVariant,
-                        fontSize = 13.sp
+                        style = typography.bodyMedium
                     )
                 }
             }
 
+            // Amount and optional delete action
             Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -106,13 +119,15 @@ fun WaterEntryItem(
                             vertical = 10.dp
                         ),
                         color = colorScheme.primary,
-                        fontSize = 15.sp,
+                        style = typography.bodyLarge,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
                 if (onDelete != null) {
-                    IconButton(onClick = onDelete) {
+                    IconButton(
+                        onClick = onDelete
+                    ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
                             contentDescription = "Delete water entry",

@@ -2,17 +2,17 @@ package com.example.waterly.presentation.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.waterly.core.datastore.ThemeMode
-import com.example.waterly.core.datastore.ThemePreferences
+import com.example.waterly.domain.model.ThemeMode
+import com.example.waterly.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class ThemeViewModel(
-    private val themePreferences: ThemePreferences
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
-    val themeMode = themePreferences.themeMode.stateIn(
+    val themeMode = settingsRepository.themeMode.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = ThemeMode.SYSTEM
@@ -20,7 +20,7 @@ class ThemeViewModel(
 
     fun changeTheme(themeMode: ThemeMode) {
         viewModelScope.launch {
-            themePreferences.saveThemeMode(themeMode)
+            settingsRepository.saveThemeMode(themeMode)
         }
     }
 }

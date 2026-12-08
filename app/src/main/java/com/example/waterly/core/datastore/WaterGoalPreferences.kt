@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.example.waterly.domain.model.MeasurementUnit
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -13,15 +14,15 @@ class WaterGoalPreferences(
 
     companion object {
         private val DAILY_GOAL_KEY = intPreferencesKey("daily_water_goal")
-        private val MEASUREMENT_UNIT_KEY =
-            stringPreferencesKey("measurement_unit")
+        private val MEASUREMENT_UNIT_KEY = stringPreferencesKey("measurement_unit")
 
         const val DEFAULT_DAILY_GOAL = 2000
     }
 
-    val dailyGoal: Flow<Int> = context.waterlyDataStore.data.map { preferences ->
-        preferences[DAILY_GOAL_KEY] ?: DEFAULT_DAILY_GOAL
-    }
+    val dailyGoal: Flow<Int> =
+        context.waterlyDataStore.data.map { preferences ->
+            preferences[DAILY_GOAL_KEY] ?: DEFAULT_DAILY_GOAL
+        }
 
     suspend fun saveDailyGoal(goal: Int) {
         if (goal <= 0) return

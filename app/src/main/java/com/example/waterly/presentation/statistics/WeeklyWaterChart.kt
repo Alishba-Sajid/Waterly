@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.waterly.core.common.formatWaterAmount
-import com.example.waterly.core.datastore.MeasurementUnit
+import com.example.waterly.domain.model.MeasurementUnit
 
 @Composable
 fun WeeklyWaterChart(

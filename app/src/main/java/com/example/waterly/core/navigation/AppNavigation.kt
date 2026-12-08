@@ -18,11 +18,18 @@ import com.example.waterly.presentation.components.WaterlyBottomBar
 import com.example.waterly.presentation.history.HistoryScreen
 import com.example.waterly.presentation.home.HomeScreen
 import com.example.waterly.presentation.onboarding.WelcomeScreen
+import com.example.waterly.presentation.settings.SettingsScreen
 import com.example.waterly.presentation.splash.SplashScreen
 import com.example.waterly.presentation.statistics.StatisticsScreen
-import com.example.waterly.presentation.settings.SettingsScreen
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
+
+private val mainScreens = listOf(
+    Screen.HOME,
+    Screen.HISTORY,
+    Screen.STATISTICS,
+    Screen.SETTINGS
+)
 
 @Composable
 fun AppNavigation(navController: NavHostController) {
@@ -30,17 +37,9 @@ fun AppNavigation(navController: NavHostController) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
-    val mainScreens = listOf(
-        Screen.HOME,
-        Screen.HISTORY,
-        Screen.STATISTICS,
-        Screen.SETTINGS
-    )
-
     var showBottomBar by remember {
         mutableStateOf(false)
     }
-
     LaunchedEffect(currentRoute) {
         if (currentRoute in mainScreens && !showBottomBar) {
             delay(300.milliseconds)
@@ -51,32 +50,20 @@ fun AppNavigation(navController: NavHostController) {
             showBottomBar = false
         }
     }
+
     Scaffold(
         bottomBar = {
             if (showBottomBar) {
                 WaterlyBottomBar(
-                    selectedTab = when (currentRoute) {
-                        Screen.HOME -> "Home"
-                        Screen.HISTORY -> "History"
-                        Screen.STATISTICS -> "Statistics"
-                        Screen.SETTINGS -> "Settings"
-                        else -> "Home"
-                    },
-                    onTabSelected = { selectedTab ->
-
-                        val destination = when (selectedTab) {
-                            "Home" -> Screen.HOME
-                            "History" -> Screen.HISTORY
-                            "Statistics" -> Screen.STATISTICS
-                            "Settings" -> Screen.SETTINGS
-                            else -> Screen.HOME
-                        }
+                    selectedRoute = currentRoute ?: Screen.HOME,
+                    onRouteSelected = { destination ->
 
                         if (destination != currentRoute) {
                             navController.navigate(destination) {
                                 popUpTo(Screen.HOME) {
                                     saveState = true
                                 }
+
                                 launchSingleTop = true
                                 restoreState = true
                             }

@@ -2,7 +2,7 @@ package com.example.waterly.presentation.statistics
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.waterly.core.datastore.WaterGoalPreferences
+import com.example.waterly.domain.repository.SettingsRepository
 import com.example.waterly.domain.repository.WaterRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,7 +14,7 @@ import java.util.Locale
 
 class StatisticsViewModel(
     private val waterRepository: WaterRepository,
-    private val waterGoalPreferences: WaterGoalPreferences
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(StatisticsUiState())
@@ -29,7 +29,7 @@ class StatisticsViewModel(
 
             combine(
                 waterRepository.getAllEntries(),
-                waterGoalPreferences.dailyGoal
+                settingsRepository.dailyGoal
             ) { entries, dailyGoal ->
 
                 val calendar = Calendar.getInstance().apply {
@@ -39,7 +39,7 @@ class StatisticsViewModel(
                     set(Calendar.MILLISECOND, 0)
                 }
 
-                val todayStart = calendar.timeInMillis
+
                 calendar.add(Calendar.DAY_OF_YEAR, -6)
                 val weekStart = calendar.timeInMillis
 
@@ -62,13 +62,15 @@ class StatisticsViewModel(
 
                     val totalIntake = weeklyEntries
                         .filter { entry ->
-                            entry.timestamp in startOfDay..<startOfNextDay
+                            entry.timestamp in startOfDay until startOfNextDay
                         }
-                        .sumOf { it.amount }
+                        .sumOf { entry ->
+                            entry.amount
+                        }
 
-                    val dayName = dayCalendar.apply {
-                        add(Calendar.DAY_OF_YEAR, -1)
-                    }.getDisplayName(
+                    dayCalendar.add(Calendar.DAY_OF_YEAR, -1)
+
+                    val dayName = dayCalendar.getDisplayName(
                         Calendar.DAY_OF_WEEK,
                         Calendar.SHORT,
                         Locale.getDefault()
@@ -94,7 +96,6 @@ class StatisticsViewModel(
                 )
 
             }.collect { newState ->
-
                 _uiState.update {
                     newState
                 }

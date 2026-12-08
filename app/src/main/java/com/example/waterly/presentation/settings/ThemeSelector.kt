@@ -2,6 +2,7 @@ package com.example.waterly.presentation.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -10,7 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.waterly.core.datastore.ThemeMode
+import com.example.waterly.domain.model.ThemeMode
 
 @Composable
 fun ThemeSelector(
@@ -23,7 +24,7 @@ fun ThemeSelector(
     ) {
         ThemeMode.entries.forEach { theme ->
 
-            androidx.compose.foundation.layout.Row(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {

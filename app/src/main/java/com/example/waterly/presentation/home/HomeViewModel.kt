@@ -3,18 +3,19 @@ package com.example.waterly.presentation.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.waterly.domain.model.WaterEntry
+import com.example.waterly.domain.repository.SettingsRepository
 import com.example.waterly.domain.repository.WaterRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Calendar
-import com.example.waterly.core.datastore.WaterGoalPreferences
 
 class HomeViewModel(
     private val waterRepository: WaterRepository,
-    private val waterGoalPreferences: WaterGoalPreferences
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
+
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState = _uiState.asStateFlow()
 
@@ -22,6 +23,7 @@ class HomeViewModel(
         observeTodayEntries()
         observeDailyGoal()
     }
+
     fun onIntent(intent: HomeIntent) {
         when (intent) {
             is HomeIntent.AddWater -> addWater(intent.amount)
@@ -30,7 +32,7 @@ class HomeViewModel(
 
     private fun observeDailyGoal() {
         viewModelScope.launch {
-            waterGoalPreferences.dailyGoal.collect { goal ->
+            settingsRepository.dailyGoal.collect { goal ->
                 _uiState.update { currentState ->
                     currentState.copy(
                         dailyGoal = goal
@@ -41,12 +43,12 @@ class HomeViewModel(
     }
 
     private fun observeTodayEntries() {
-        val calendar = Calendar.getInstance()
-
-        calendar.set(Calendar.HOUR_OF_DAY, 0)
-        calendar.set(Calendar.MINUTE, 0)
-        calendar.set(Calendar.SECOND, 0)
-        calendar.set(Calendar.MILLISECOND, 0)
+        val calendar = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
 
         val startOfDay = calendar.timeInMillis
 
@@ -59,7 +61,6 @@ class HomeViewModel(
                 startOfDay,
                 startOfNextDay
             ).collect { entries ->
-
                 _uiState.update { currentState ->
                     currentState.copy(
                         consumedWater = entries.sumOf { it.amount },
@@ -74,13 +75,11 @@ class HomeViewModel(
         if (amount <= 0) return
 
         viewModelScope.launch {
-            val timestamp = System.currentTimeMillis()
-
             waterRepository.addEntry(
                 WaterEntry(
                     id = 0,
                     amount = amount,
-                    timestamp = timestamp
+                    timestamp = System.currentTimeMillis()
                 )
             )
         }

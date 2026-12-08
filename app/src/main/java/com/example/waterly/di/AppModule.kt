@@ -2,19 +2,21 @@ package com.example.waterly.di
 
 import androidx.room.Room
 import com.example.waterly.data.local.WaterDatabase
+import com.example.waterly.data.repository.SettingsRepositoryImpl
 import com.example.waterly.data.repository.WaterRepositoryImpl
+import com.example.waterly.domain.repository.SettingsRepository
 import com.example.waterly.domain.repository.WaterRepository
+import com.example.waterly.core.datastore.ThemePreferences
+import com.example.waterly.core.datastore.WaterGoalPreferences
 import com.example.waterly.presentation.home.HomeViewModel
+import com.example.waterly.presentation.history.HistoryViewModel
+import com.example.waterly.presentation.statistics.StatisticsViewModel
+import com.example.waterly.presentation.settings.ThemeViewModel
+import com.example.waterly.presentation.settings.WaterGoalViewModel
+import com.example.waterly.presentation.settings.ResetWaterDataViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
-import com.example.waterly.presentation.history.HistoryViewModel
-import com.example.waterly.presentation.statistics.StatisticsViewModel
-import com.example.waterly.core.datastore.ThemePreferences
-import com.example.waterly.presentation.settings.ThemeViewModel
-import com.example.waterly.core.datastore.WaterGoalPreferences
-import com.example.waterly.presentation.settings.WaterGoalViewModel
-import com.example.waterly.presentation.settings.ResetWaterDataViewModel
 
 val appModule = module {
 
@@ -42,10 +44,17 @@ val appModule = module {
         WaterGoalPreferences(androidContext())
     }
 
+    single<SettingsRepository> {
+        SettingsRepositoryImpl(
+            themePreferences = get(),
+            waterGoalPreferences = get()
+        )
+    }
+
     viewModel {
         HomeViewModel(
-            get(),
-            get()
+            waterRepository = get(),
+            settingsRepository = get()
         )
     }
 
@@ -59,6 +68,7 @@ val appModule = module {
             get()
         )
     }
+
     viewModel {
         ThemeViewModel(get())
     }

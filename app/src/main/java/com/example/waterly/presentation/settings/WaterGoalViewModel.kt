@@ -1,24 +1,25 @@
+
 package com.example.waterly.presentation.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.waterly.core.datastore.WaterGoalPreferences
+import com.example.waterly.domain.model.MeasurementUnit
+import com.example.waterly.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import com.example.waterly.core.datastore.MeasurementUnit
 
 class WaterGoalViewModel(
-    private val waterGoalPreferences: WaterGoalPreferences
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
-    val dailyGoal = waterGoalPreferences.dailyGoal.stateIn(
+    val dailyGoal = settingsRepository.dailyGoal.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
-        initialValue = WaterGoalPreferences.DEFAULT_DAILY_GOAL
+        initialValue = 2000
     )
 
-    val measurementUnit = waterGoalPreferences.measurementUnit.stateIn(
+    val measurementUnit = settingsRepository.measurementUnit.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = MeasurementUnit.ML
@@ -26,15 +27,13 @@ class WaterGoalViewModel(
 
     fun updateDailyGoal(goal: Int) {
         viewModelScope.launch {
-            waterGoalPreferences.saveDailyGoal(goal)
+            settingsRepository.saveDailyGoal(goal)
         }
     }
 
     fun updateMeasurementUnit(unit: MeasurementUnit) {
         viewModelScope.launch {
-            waterGoalPreferences.saveMeasurementUnit(unit)
+            settingsRepository.saveMeasurementUnit(unit)
         }
     }
 }
-
-

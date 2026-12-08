@@ -1,6 +1,6 @@
 package com.example.waterly.core.common
 
-import com.example.waterly.core.datastore.MeasurementUnit
+import com.example.waterly.domain.model.MeasurementUnit
 
 fun Int.formatWaterAmount(unit: MeasurementUnit): String {
     return when (unit) {

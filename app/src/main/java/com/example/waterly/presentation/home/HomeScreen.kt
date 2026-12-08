@@ -1,26 +1,41 @@
 package com.example.waterly.presentation.home
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.waterly.core.common.formatWaterAmount
-import com.example.waterly.core.datastore.MeasurementUnit
-import com.example.waterly.presentation.components.WaterProgress
-import com.example.waterly.presentation.components.WaterEntryItem
 import com.example.waterly.presentation.components.WaterBackground
+import com.example.waterly.presentation.components.WaterEntryItem
+import com.example.waterly.presentation.components.WaterProgress
 import com.example.waterly.presentation.settings.WaterGoalViewModel
 import org.koin.androidx.compose.koinViewModel
+
+private val quickWaterAmounts = listOf(150, 250, 500)
 
 @Composable
 fun HomeScreen(
@@ -29,6 +44,8 @@ fun HomeScreen(
 ) {
     val uiState by homeViewModel.uiState.collectAsState()
     val selectedUnit by waterGoalViewModel.measurementUnit.collectAsState()
+
+    val colorScheme = MaterialTheme.colorScheme
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -50,13 +67,13 @@ fun HomeScreen(
                         text = "Welcome! ☀️",
                         fontSize = 28.sp,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onBackground
+                        color = colorScheme.onBackground
                     )
 
                     Text(
                         text = "Stay hydrated, stay healthy.",
                         fontSize = 15.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -66,7 +83,7 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
+                        containerColor = colorScheme.surface
                     ),
                     elevation = CardDefaults.cardElevation(
                         defaultElevation = 5.dp
@@ -79,7 +96,7 @@ fun HomeScreen(
                             text = "Daily Water Goal 💧",
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = colorScheme.onSurface
                         )
 
                         Spacer(modifier = Modifier.height(6.dp))
@@ -88,7 +105,7 @@ fun HomeScreen(
                             text = uiState.dailyGoal.formatWaterAmount(selectedUnit),
                             fontSize = 30.sp,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = colorScheme.onSurface
                         )
                     }
                 }
@@ -109,7 +126,7 @@ fun HomeScreen(
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(30.dp),
-                    color = MaterialTheme.colorScheme.surface,
+                    color = colorScheme.surface,
                     shadowElevation = 4.dp
                 ) {
                     Text(
@@ -123,7 +140,7 @@ fun HomeScreen(
                             .padding(16.dp),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = colorScheme.onSurface,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -134,7 +151,7 @@ fun HomeScreen(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surface
+                        containerColor = colorScheme.surface
                     ),
                     elevation = CardDefaults.cardElevation(
                         defaultElevation = 5.dp
@@ -147,7 +164,7 @@ fun HomeScreen(
                             text = "Add Water 💧",
                             fontSize = 22.sp,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = colorScheme.onSurface
                         )
 
                         Spacer(modifier = Modifier.height(16.dp))
@@ -156,7 +173,7 @@ fun HomeScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            listOf(150, 250, 500).forEach { amount ->
+                            quickWaterAmounts.forEach { amount ->
 
                                 Button(
                                     onClick = {
@@ -172,8 +189,8 @@ fun HomeScreen(
                                         horizontal = 2.dp
                                     ),
                                     colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = MaterialTheme.colorScheme.onPrimary
+                                        containerColor = colorScheme.primary,
+                                        contentColor = colorScheme.onPrimary
                                     )
                                 ) {
                                     Text(
@@ -196,7 +213,7 @@ fun HomeScreen(
                     text = "Today's Intake",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = colorScheme.onSurface
                 )
             }
 
