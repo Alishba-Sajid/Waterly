@@ -63,7 +63,6 @@ fun WaterEntryItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
 
-            // Water entry information
             Row(
                 modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically

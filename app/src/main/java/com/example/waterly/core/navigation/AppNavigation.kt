@@ -51,6 +51,7 @@ fun AppNavigation(navController: NavHostController) {
         }
     }
 
+
     Scaffold(
         bottomBar = {
             if (showBottomBar) {
@@ -82,7 +83,7 @@ fun AppNavigation(navController: NavHostController) {
                 .padding(innerPadding)
         ) {
 
-            composable(Screen.SPLASH) {
+            composable(Screen.SPLASH ) {
                 SplashScreen()
 
                 LaunchedEffect(Unit) {

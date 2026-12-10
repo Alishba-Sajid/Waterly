@@ -1,4 +1,4 @@
-package com.example.waterly.core.datastore
+ package com.example.waterly.core.datastore
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
